@@ -1,0 +1,47 @@
+# Example deployment targeting Graviton (arm64) instances
+# Karpenter will provision a Graviton Spot instance to run this pod
+# Graviton instances offer ~40% better price/performance vs x86
+#
+# Usage:
+#   kubectl apply -f deployment-graviton.yaml
+#   kubectl get pods -o wide  # Check which node type was provisioned
+#   kubectl get nodes --show-labels | grep arm64  # Verify Graviton node
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-graviton
+  labels:
+    app: nginx-graviton
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: nginx-graviton
+  template:
+    metadata:
+      labels:
+        app: nginx-graviton
+    spec:
+      # Force pods to run on Graviton (arm64) architecture
+      nodeSelector:
+        kubernetes.io/arch: arm64
+      # Required to bypass the taint on the Graviton NodePool
+      tolerations:
+        - key: "hardware"
+          operator: "Equal"
+          value: "graviton"
+          effect: "NoSchedule"
+      containers:
+        - name: nginx
+          # nginx supports multi-arch, will use arm64 image automatically
+          image: nginx:latest
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 200m
+              memory: 256Mi

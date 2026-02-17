@@ -1,0 +1,14 @@
+# Terraform artifacts
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+
+# Sensitive variables
+*.tfvars
+*.tfvars.json
+.env
+
+# MacOS system files
+.DS_Store
+
