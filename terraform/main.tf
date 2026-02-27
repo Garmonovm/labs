@@ -100,7 +100,9 @@ module "eks_blueprints_addons" {
   cluster_version   = module.eks.cluster_version
   oidc_provider_arn = module.eks.oidc_provider_arn
 
-  enable_karpenter = false # image 0.37 for v1.22 support only EKS 1.30. Installing via helm.
+  #enable_karpenter = true # by default installing image 0.37 for v1.22 support only EKS 1.30. Specify version "21.15.1"
+  #chart_version = "21.15.1"
+  # Installing via helm.
 
   enable_aws_load_balancer_controller = false
   aws_load_balancer_controller = {
